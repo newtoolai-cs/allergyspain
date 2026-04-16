@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=390, initial-scale=1.0">
+<title>Test de Alergias</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Serif+Display:ital@0;1&display=swap');
+
+  :root {
+    --purple-50:  #faf5ff;
+    --purple-100: #f3e8ff;
+    --purple-200: #e9d5ff;
+    --purple-300: #d8b4fe;
+    --purple-400: #c084fc;
+    --purple-500: #a855f7;
+    --purple-600: #9333ea;
+    --purple-700: #7e22ce;
+    --purple-800: #6b21a8;
+    --purple-900: #581c87;
+
+    --bg:         #faf5ff;
+    --surface:    #ffffff;
+    --surface2:   #f3e8ff;
+    --border:     #e9d5ff;
+    --text:       #1a0533;
+    --text-mid:   #5b2d8e;
+    --text-soft:  #9333ea;
+    --accent:     #7e22ce;
+    --accent-lt:  #a855f7;
+    --danger:     #dc2626;
+    --radius:     20px;
+    --radius-sm:  12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 390px;
+    min-height: 844px;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── SCREENS ── */
+  .screen { display: none; flex-direction: column; min-height: 844px; }
+  .screen.active { display: flex; }
+
+  /* ── HEADER ── */
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 52px 24px 16px;
+  }
+  .header-icon {
+    width: 36px; height: 36px;
+    background: var(--purple-200);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .header-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-mid);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+
+  /* ── SCREEN 1 – HOME ── */
+  #s-home {
+    background: linear-gradient(160deg, #faf5ff 0%, #f0e6ff 60%, #e9d5ff 100%);
+  }
+  .home-hero {
+    padding: 16px 24px 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .home-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 38px;
+    line-height: 1.15;
+    color: var(--text);
+    margin-bottom: 14px;
+  }
+  .home-title em { color: var(--purple-600); font-style: italic; }
+  .home-desc {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-mid);
+    margin-bottom: 32px;
+  }
+  .form-group { margin-bottom: 18px; }
+  .form-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    margin-bottom: 8px;
+  }
+  .form-input {
+    width: 100%;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--text);
+    outline: none;
+    transition: border-color .2s;
+    appearance: none;
+  }
+  .form-input:focus { border-color: var(--purple-400); }
+  .form-input option { color: var(--text); }
+
+  .btn-primary {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--purple-700), var(--purple-500));
+    color: #fff;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    margin-top: 8px;
+    letter-spacing: .02em;
+    box-shadow: 0 4px 24px #9333ea40;
+    transition: opacity .2s, transform .1s;
+  }
+  .btn-primary:active { opacity: .9; transform: scale(.98); }
+
+  .disclaimer {
+    text-align: center;
+    font-size: 11px;
+    color: #a78bca;
+    padding: 20px 24px 36px;
+    line-height: 1.5;
+  }
+
+  /* ── SCREEN 2 – SCAN ── */
+  #s-scan {
+    background: linear-gradient(170deg, #faf5ff, #ede0ff);
+    align-items: center;
+  }
+  .scan-greeting {
+    padding: 0 24px;
+    text-align: center;
+    margin-top: 8px;
+  }
+  .scan-greeting h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .scan-greeting p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-mid);
+  }
+  .scan-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    padding: 0 24px;
+    width: 100%;
+  }
+  .sensor-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 200px;
+    height: 200px;
+  }
+  .sensor-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid var(--purple-300);
+    animation: pulse-ring 2s ease-out infinite;
+  }
+  .sensor-ring:nth-child(1) { width: 200px; height: 200px; animation-delay: 0s; opacity: 0; }
+  .sensor-ring:nth-child(2) { width: 160px; height: 160px; animation-delay: .5s; opacity: 0; }
+  .sensor-ring:nth-child(3) { width: 120px; height: 120px; animation-delay: 1s; opacity: 0; }
+
+  @keyframes pulse-ring {
+    0%   { transform: scale(.9); opacity: 0; }
+    40%  { opacity: .6; }
+    100% { transform: scale(1.1); opacity: 0; }
+  }
+
+  .sensor-btn {
+    position: relative; z-index: 2;
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--purple-600), var(--purple-400));
+    border: none;
+    cursor: pointer;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 4px;
+    box-shadow: 0 8px 32px #9333ea50;
+    transition: transform .15s;
+    user-select: none;
+  }
+  .sensor-btn:active { transform: scale(.93); }
+  .sensor-icon { font-size: 28px; }
+  .sensor-label { font-size: 9px; font-weight: 700; color: #fff; letter-spacing: .08em; text-transform: uppercase; }
+
+  .scan-hint {
+    text-align: center;
+  }
+  .scan-hint strong { color: var(--accent); }
+  .scan-hint p { font-size: 13px; color: var(--text-mid); margin-top: 4px; }
+
+  /* progress bar */
+  .progress-wrap {
+    width: 100%;
+    background: var(--purple-100);
+    border-radius: 99px;
+    height: 6px;
+    overflow: hidden;
+    display: none;
+  }
+  .progress-wrap.show { display: block; }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--purple-500), var(--purple-300));
+    border-radius: 99px;
+    width: 0%;
+    transition: width .1s linear;
+  }
+  .progress-pct {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-mid);
+    margin-top: 8px;
+    display: none;
+  }
+  .progress-pct.show { display: block; }
+
+  /* ── SCREEN 3 – RESULTS ── */
+  #s-results {
+    background: var(--bg);
+  }
+  .results-header {
+    padding: 52px 24px 24px;
+    background: linear-gradient(160deg, #f3e8ff, var(--bg));
+  }
+  .results-header h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .results-header p { font-size: 13px; color: var(--text-mid); }
+
+  .result-card {
+    margin: 0 16px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 4px 24px #c084fc18;
+  }
+  .result-allergen-name {
+    padding: 22px 22px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .result-allergen-name h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--purple-800);
+  }
+  .result-rows { padding: 4px 0; }
+  .result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 22px;
+    border-bottom: 1px solid var(--purple-50);
+  }
+  .result-row:last-child { border-bottom: none; }
+  .result-key { font-size: 13px; color: var(--text-mid); font-weight: 500; }
+  .result-val { font-size: 14px; font-weight: 600; color: var(--text); }
+  .badge {
+    padding: 4px 12px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .badge-high   { background: #fce7f3; color: #be185d; }
+  .badge-medium { background: #fef3c7; color: #b45309; }
+  .badge-low    { background: #d1fae5; color: #065f46; }
+
+  .sensitivity-bar-wrap {
+    flex: 1;
+    max-width: 120px;
+    background: var(--purple-100);
+    border-radius: 99px;
+    height: 5px;
+    overflow: hidden;
+    margin-left: 12px;
+  }
+  .sensitivity-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--purple-500), var(--purple-300));
+    border-radius: 99px;
+  }
+
+  .results-actions {
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .btn-secondary {
+    width: 100%;
+    padding: 14px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--accent);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .btn-secondary:active { background: var(--purple-50); }
+
+  /* ── SCREEN 4 – TREATMENT ── */
+  #s-treat {
+    background: var(--bg);
+  }
+  .treat-header {
+    padding: 52px 24px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .treat-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin-bottom: 14px;
+    padding: 0;
+    font-family: inherit;
+  }
+  .treat-header h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    color: var(--text);
+  }
+  .treat-header h2 em { color: var(--purple-600); font-style: italic; }
+
+  .treat-steps {
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .step-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 18px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .step-num {
+    width: 30px; height: 30px; flex-shrink: 0;
+    background: var(--purple-100);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--purple-700);
+  }
+  .step-content h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .step-content p {
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.55;
+  }
+
+  .danger-card {
+    margin: 0 16px 20px;
+    background: #fff5f5;
+    border: 1.5px solid #fecaca;
+    border-radius: var(--radius-sm);
+    padding: 18px;
+  }
+  .danger-card h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--danger);
+    margin-bottom: 6px;
+  }
+  .danger-card p {
+    font-size: 13px;
+    color: #7f1d1d;
+    line-height: 1.55;
+  }
+  .danger-card a { color: var(--danger); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════ SCREEN 1: HOME ═══════════════════════════════ -->
+<div class="screen active" id="s-home">
+  <div class="header">
+    <div class="header-icon">🧪</div>
+    <span class="header-label">Test de Alergias</span>
+  </div>
+
+  <div class="home-hero">
+    <h1 class="home-title">Conoce tus<br><em>alergias</em></h1>
+    <p class="home-desc">Introduce tus datos y coloca el dedo en el sensor para un análisis de alergias personalizado.</p>
+
+    <div class="form-group">
+      <label class="form-label" for="inp-name">Tu nombre</label>
+      <input class="form-input" id="inp-name" type="text" placeholder="ej. Alejandro">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="inp-age">Tu edad</label>
+      <select class="form-input" id="inp-age">
+        <option value="" disabled selected>Elige tu edad</option>
+        <option>Menor de 18</option>
+        <option>18–24</option>
+        <option>25–34</option>
+        <option>35–44</option>
+        <option>45–54</option>
+        <option>55–64</option>
+        <option>65+</option>
+      </select>
+    </div>
+
+    <button class="btn-primary" onclick="goScan()">Comenzar</button>
+  </div>
+
+  <p class="disclaimer">Solo para entretenimiento. No es un diagnóstico médico.<br>Consulta a un médico para problemas reales de alergia.</p>
+</div>
+
+<!-- ═══════════════════════════════ SCREEN 2: SCAN ═══════════════════════════════ -->
+<div class="screen" id="s-scan">
+  <div class="header">
+    <div class="header-icon">🧪</div>
+    <span class="header-label">Test de Alergias</span>
+  </div>
+
+  <div class="scan-greeting">
+    <h2>Hola, <span id="scan-name">allí</span></h2>
+    <p>Mantén el dedo presionado sobre el<br>sensor de abajo para iniciar el análisis</p>
+  </div>
+
+  <div class="scan-area">
+    <div class="sensor-wrap">
+      <div class="sensor-ring"></div>
+      <div class="sensor-ring"></div>
+      <div class="sensor-ring"></div>
+      <button class="sensor-btn" id="sensor-btn"
+        onmousedown="startScan()" ontouchstart="startScan()"
+        onmouseup="cancelScan()" ontouchend="cancelScan()">
+        <span class="sensor-icon">👆</span>
+        <span class="sensor-label">Mantén</span>
+      </button>
+    </div>
+
+    <div class="scan-hint">
+      <strong>Presiona y mantén</strong> para iniciar el análisis
+      <p id="scan-status"></p>
+    </div>
+
+    <div class="progress-wrap" id="progress-wrap">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+    <div class="progress-pct" id="progress-pct">0%</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ SCREEN 3: RESULTS ═══════════════════════════════ -->
+<div class="screen" id="s-results">
+  <div class="results-header">
+    <h2>Análisis completo</h2>
+    <p>Eres alérgico/a a</p>
+  </div>
+
+  <div style="padding: 0 0 4px; flex:1; overflow-y:auto;">
+    <div class="result-card" style="margin-top:16px;">
+      <div class="result-allergen-name">
+        <h3 id="res-allergen">Alérgeno</h3>
+      </div>
+      <div class="result-rows">
+        <div class="result-row">
+          <span class="result-key">Severidad</span>
+          <span class="result-val" id="res-severity"><span class="badge badge-high">Alta</span></span>
+        </div>
+        <div class="result-row">
+          <span class="result-key">Tipo de reacción</span>
+          <span class="result-val" id="res-reaction">—</span>
+        </div>
+        <div class="result-row">
+          <span class="result-key">Zona afectada</span>
+          <span class="result-val" id="res-area">—</span>
+        </div>
+        <div class="result-row">
+          <span class="result-key">Nivel de sensibilidad</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="result-val" id="res-pct">—</span>
+            <div class="sensitivity-bar-wrap">
+              <div class="sensitivity-bar" id="res-bar" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="results-actions">
+      <button class="btn-primary" onclick="goTreat()">Cómo tratar la alergia</button>
+      <button class="btn-secondary" onclick="goHome()">Repetir el test</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ SCREEN 4: TREATMENT ═══════════════════════════════ -->
+<div class="screen" id="s-treat">
+  <div class="treat-header">
+    <button class="treat-back" onclick="show('s-results')">← Volver a resultados</button>
+    <h2>Cómo <em>tratarla</em></h2>
+    <p style="font-size:13px;color:var(--text-mid);margin-top:6px;">Aquí tienes los pasos recomendados para gestionar tu alergia.</p>
+  </div>
+
+  <div style="overflow-y:auto;flex:1;padding-bottom:32px;">
+    <div class="treat-steps">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h4>Visita a un alergólogo</h4>
+          <p>Pide cita con un alergólogo certificado para pruebas adecuadas y un plan de tratamiento personalizado.</p>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h4>Evita el desencadenante</h4>
+          <p>Identifica y elimina el alérgeno de tu entorno y dieta en la medida de lo posible.</p>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h4>Lleva antihistamínicos</h4>
+          <p>Ten antihistamínicos de venta libre a mano para reacciones leves. Consulta a tu médico sobre el tipo adecuado.</p>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h4>Considera la inmunoterapia</h4>
+          <p>Las vacunas contra la alergia o las gotas sublinguales pueden desensibilizar gradualmente tu sistema inmunológico en 3–5 años.</p>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <h4>Registra tus síntomas</h4>
+          <p>Lleva un diario diario de síntomas, exposiciones y reacciones para ayudar a tu médico a ajustar el tratamiento.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="danger-card">
+      <h4>¿Reacción grave (anafilaxia)?</h4>
+      <p>Si tienes dificultad para respirar, hinchazón de garganta o taquicardia, llama a los servicios de emergencia de inmediato. Pregunta a tu médico sobre llevar un <a href="#">EpiPen</a>.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const allergens = [
+    { name: 'Polen', reaction: 'Respiratoria', area: 'Nariz y ojos', severity: 'Alta' },
+    { name: 'Cacahuetes', reaction: 'Anafiláctica', area: 'Sistémica', severity: 'Alta' },
+    { name: 'Gluten', reaction: 'Digestiva', area: 'Intestino y piel', severity: 'Media' },
+    { name: 'Gatos', reaction: 'Respiratoria', area: 'Vías aéreas', severity: 'Media' },
+    { name: 'Lácteos', reaction: 'Digestiva', area: 'Intestino', severity: 'Baja' },
+    { name: 'Ácaros del polvo', reaction: 'Respiratoria', area: 'Nariz y pecho', severity: 'Media' },
+    { name: 'Moho', reaction: 'Respiratoria', area: 'Vías aéreas', severity: 'Alta' },
+    { name: 'Marisco', reaction: 'Anafiláctica', area: 'Sistémica', severity: 'Alta' },
+    { name: 'Huevos', reaction: 'Digestiva', area: 'Piel e intestino', severity: 'Baja' },
+    { name: 'Soja', reaction: 'Digestiva', area: 'Intestino', severity: 'Baja' },
+  ];
+
+  let scanTimer = null;
+  let progressInt = null;
+  let progress = 0;
+  let chosenAllergen = null;
+
+  function show(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function goHome() { show('s-home'); }
+
+  function goScan() {
+    const name = document.getElementById('inp-name').value.trim() || 'allí';
+    document.getElementById('scan-name').textContent = name;
+    show('s-scan');
+  }
+
+  function startScan() {
+    progress = 0;
+    document.getElementById('progress-wrap').classList.add('show');
+    document.getElementById('progress-pct').classList.add('show');
+    document.getElementById('scan-status').textContent = 'Analizando…';
+
+    progressInt = setInterval(() => {
+      progress += 1.8;
+      if (progress > 100) progress = 100;
+      document.getElementById('progress-bar').style.width = progress + '%';
+      document.getElementById('progress-pct').textContent = Math.round(progress) + '%';
+    }, 60);
+
+    scanTimer = setTimeout(() => {
+      clearInterval(progressInt);
+      document.getElementById('progress-bar').style.width = '100%';
+      document.getElementById('progress-pct').textContent = '100%';
+      document.getElementById('scan-status').textContent = '¡Análisis completo!';
+      setTimeout(showResults, 600);
+    }, 3400);
+  }
+
+  function cancelScan() {
+    if (scanTimer) clearTimeout(scanTimer);
+    if (progressInt) clearInterval(progressInt);
+    scanTimer = null; progressInt = null;
+    progress = 0;
+    document.getElementById('progress-bar').style.width = '0%';
+    document.getElementById('progress-pct').textContent = '0%';
+    document.getElementById('progress-wrap').classList.remove('show');
+    document.getElementById('progress-pct').classList.remove('show');
+    document.getElementById('scan-status').textContent = '';
+  }
+
+  function showResults() {
+    chosenAllergen = allergens[Math.floor(Math.random() * allergens.length)];
+    const pct = Math.floor(Math.random() * 35) + 55;
+    const sevMap = { Alta: 'badge-high', Media: 'badge-medium', Baja: 'badge-low' };
+
+    document.getElementById('res-allergen').textContent = chosenAllergen.name;
+    document.getElementById('res-severity').innerHTML =
+      `<span class="badge ${sevMap[chosenAllergen.severity]}">${chosenAllergen.severity}</span>`;
+    document.getElementById('res-reaction').textContent = chosenAllergen.reaction;
+    document.getElementById('res-area').textContent = chosenAllergen.area;
+    document.getElementById('res-pct').textContent = pct + '%';
+    document.getElementById('res-bar').style.width = pct + '%';
+
+    show('s-results');
+  }
+
+  function goTreat() { show('s-treat'); }
+</script>
+</body>
+</html>
